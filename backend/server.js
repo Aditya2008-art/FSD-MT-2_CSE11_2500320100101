@@ -5,6 +5,8 @@ import dotenv from "dotenv";
 import cors from "cors";
 
 import roomRoutes from "./routes/roomRoutes.js";
+import customerRoutes from "./routes/customerRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
 dotenv.config();
 
@@ -14,10 +16,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Room routes
+// API Routes
 app.use("/api/rooms", roomRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/bookings", bookingRoutes);
 
-// Global error handling middleware
+// Error Handling Middleware
 app.use((err, req, res, next) => {
     console.error(err);
 
@@ -27,7 +31,7 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Connect MongoDB and start server
+// Connect to MongoDB and Start Server
 const startServer = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
